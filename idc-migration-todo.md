@@ -40,6 +40,7 @@ This document tracks the migration status and documents all IDC-specific changes
 | [#6420](https://github.com/OHIF/Viewers/pull/6420) | fix(cornerstone-dicom-sr): show SR finding labels and draw SR points as crosses | 🟡 OPEN (on master; #6335 merged) | SR finding labels, cross previews for SR points, SRPoint / SRRectangleROI in mode tool groups (rest of #5858) |
 | [#6354](https://github.com/OHIF/Viewers/pull/6354) | fix(sr): improve SR annotation visibility toggle | 🟡 OPEN | Visibility toggle for SR preview annotations (IDC: ImagingDataCommons/ViewersV3#154) |
 | [#6421](https://github.com/OHIF/Viewers/pull/6421) | fix(DicomTagBrowser): collapse sequence items with all their tags | 🟡 OPEN | Collapsing an "Item #n" row now hides its tags (IDC: ImagingDataCommons/ViewersV3#158) |
+| [#6547](https://github.com/OHIF/Viewers/pull/6547) | fix(measurements): hide the area placeholder of SR ROIs whose stats are not computed yet | 🟡 OPEN (cherry-picked into IDC) | No "0" area on SR rows whose box has not been viewed yet (IDC: ImagingDataCommons/ViewersV3#170) |
 | [#5858](https://github.com/OHIF/Viewers/pull/5858) | fix: Add SRPoint and SRRectangleROI sub-types | 🔴 CLOSED (2026-11-11) | Original SR sub-types PR. Replaced by #6335 (SRPoint tool) and #6420 (SR finding labels, point preview crosses, SR sub-types in tool groups) |
 
 Not tracked here: #6392 and #6393 are upstream-only fixes that the IDC fork does not carry.
@@ -183,6 +184,8 @@ Located in `patches/` directory:
 | `src/initMeasurementService.ts` | SRPoint/SRRectangleROI mappings |
 | `src/utils/measurementServiceMappings/constants/supportedTools.js` | Added SRPoint, SRRectangleROI |
 | `src/utils/measurementServiceMappings/measurementServiceMappingsFactory.ts` | Type mappings |
+| `src/utils/measurementServiceMappings/utils/withFindingOnlyDisplayText.ts` | SRPoint / SRRectangleROI rows show the finding only, no stats (IDC only for now; ImagingDataCommons/ViewersV3#170) |
+| `src/utils/measurementServiceMappings/utils/getAreaDisplayText.ts` and the ROI mappings | No "0" area before stats are computed (cherry-pick of #6547) |
 
 ### 6. SEG Loading Fallback (`extensions/cornerstone-dicom-seg/`)
 **Status:** PR [#6333](https://github.com/OHIF/Viewers/pull/6333) merged 2026-12-11 (first in v3.14.0-beta.141) in a reworked form, waiting for the sync
