@@ -1,10 +1,14 @@
 {
   "name": "@ohif/extension-cornerstone-dicom-pmap",
-  "version": "3.13.12",
+  "version": "3.13.19",
   "description": "DICOM Parametric Map read workflow",
   "author": "OHIF",
   "license": "MIT",
-  "repository": "OHIF/Viewers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OHIF/Viewers.git",
+    "directory": "extensions/cornerstone-dicom-pmap"
+  },
   "main": "dist/ohif-extension-cornerstone-dicom-pmap.umd.js",
   "module": "src/index.tsx",
   "engines": {
@@ -36,8 +40,8 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-i18next": "12.3.1",
-    "react-router": "6.30.3",
-    "react-router-dom": "6.30.3"
+    "react-router": "7.18.7",
+    "react-router-dom": "7.18.7"
   },
   "dependencies": {
     "@babel/runtime": "7.29.7",

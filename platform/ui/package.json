@@ -1,9 +1,14 @@
 {
   "name": "@ohif/ui",
-  "version": "3.13.12",
+  "version": "3.13.19",
   "description": "A set of React components for Medical Imaging Viewers",
   "author": "OHIF Contributors",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OHIF/Viewers.git",
+    "directory": "platform/ui"
+  },
   "main": "dist/ohif-ui.umd.js",
   "module": "src/index.js",
   "publishConfig": {
@@ -61,7 +66,7 @@
     "@babel/core": "7.29.7",
     "autoprefixer": "10.4.21",
     "babel-loader": "8.4.1",
-    "postcss": "8.5.6",
+    "postcss": "8.5.26",
     "postcss-loader": "6.2.1",
     "prop-types": "15.8.1",
     "remark-gfm": "3.0.1",
