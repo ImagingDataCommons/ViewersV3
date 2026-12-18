@@ -7,6 +7,7 @@ import { toolNames } from './initCornerstoneTools';
 import { onCompletedCalibrationLine } from './tools/CalibrationLineTool';
 import measurementServiceMappingsFactory from './utils/measurementServiceMappings/measurementServiceMappingsFactory';
 import getSOPInstanceAttributes from './utils/measurementServiceMappings/utils/getSOPInstanceAttributes';
+import withFindingOnlyDisplayText from './utils/measurementServiceMappings/utils/withFindingOnlyDisplayText';
 import {
   setAnnotationLabel,
   triggerAnnotationRenderForViewportIds,
@@ -178,7 +179,7 @@ const initMeasurementService = (
     'SRPoint',
     Probe.matchingCriteria,
     Probe.toAnnotation,
-    Probe.toMeasurement
+    withFindingOnlyDisplayText(Probe.toMeasurement)
   );
 
   measurementService.addMapping(
@@ -186,7 +187,7 @@ const initMeasurementService = (
     'SRRectangleROI',
     RectangleROI.matchingCriteria,
     RectangleROI.toAnnotation,
-    RectangleROI.toMeasurement
+    withFindingOnlyDisplayText(RectangleROI.toMeasurement)
   );
 
   measurementService.addMapping(
