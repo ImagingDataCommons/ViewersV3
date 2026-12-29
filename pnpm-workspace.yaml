@@ -33,6 +33,9 @@ auditConfig:
     # extract-zip is a transitive dependency of cypress and is only used in dev
     - GHSA-jmr9-qjv8-65gv
     - GHSA-7pqw-9j4j-h8q3
+    # braces is reached only via build/test tooling (webpack, tailwind, jest,
+    # docusaurus), which expands repo-defined globs, never user input
+    - GHSA-vfj7-8cjw-p6xm
 allowBuilds:
   '@kitware/vtk.js': false
   '@scarf/scarf': true
@@ -49,7 +52,7 @@ overrides:
   # upstream PRs land here too.
   commander: 8.3.0
   cross-env: 7.0.3
-  cross-spawn: 7.0.6
+  cross-spawn: 7.1.2
   dcmjs: 0.52.0
   path-to-regexp: 0.1.13
   nth-check: 2.1.1
@@ -58,7 +61,7 @@ overrides:
   trim: 1.0.1
   package-json: 8.1.1
   rollup: 2.80.0
-  body-parser: 1.20.3
+  body-parser: 1.20.9
   axios: 1.20.0
   core-js: 3.45.1
   '@babel/runtime-corejs2': 7.26.10
@@ -70,7 +73,7 @@ overrides:
   lodash-es: 4.18.1
   diff: 5.2.2
   webpack: 5.105.0
-  tar: 7.5.22
+  tar: 8.0.2
   serialize-javascript: 7.0.4
   'svgo@>= 1.0.0 <2.8.4': 2.8.4
   'svgo@>=3.0.0 <3.3.5': 3.3.5
@@ -78,32 +81,29 @@ overrides:
   handlebars: 4.7.9
   protobufjs: 7.6.1
   tmp: 0.2.7
-  shell-quote: 1.10.0
+  shell-quote: 1.12.0
   'fast-uri@>=3.0.0 <3.1.8': 3.1.8
   '@babel/plugin-transform-modules-systemjs': 7.29.4
-  'sharp@<0.35.4': 0.35.4
+  'sharp@<0.35.5': 0.35.5
   # Force a single modern tslib for the whole workspace. Without this, rxjs@6
   # pulls in tslib@1, which gets hoisted to root node_modules and shadows the
   # tslib@2 that modern packages (e.g. react-remove-scroll) need for
   # __spreadArray.
   tslib: 2.8.1
-  'ws@>=7.0.0 <7.5.11': 7.5.11
-  'ws@>=8.0.0 <8.21.0': 8.21.0
+  'ws@>=7.0.0 <7.5.14': 7.5.14
+  'ws@>=8.0.0 <8.23.0': 8.23.0
   form-data: 4.0.6
   'minimatch@<3.1.4': 3.1.5
   'minimatch@>=10.0.0 <10.2.3': 10.2.5
   'picomatch@<2.3.2': 2.3.2
   'picomatch@>=4.0.0 <4.0.4': 4.0.4
-  # websocket-driver <0.7.5 reaches the tree only via platform/docs
-  # (@docusaurus/core > webpack-dev-server > sockjs > faye-websocket). 0.7.5
-  # patches GHSA-xv26-6w52-cph6 (message corruption via protocol length headers).
-  'websocket-driver@<0.7.5': 0.7.5
+  'websocket-driver@<0.8.3': 0.8.3
   'adm-zip@<0.6.1': 0.6.1
   'brace-expansion@<1.1.20': 1.1.20
   'brace-expansion@>=2.0.0 <2.1.6': 2.1.6
   'brace-expansion@>=3.0.0 <3.0.3': 3.0.6
   'brace-expansion@>=4.0.0 <5.0.11': 5.0.11
-  'joi@>=17.2.0 <17.13.7': 17.13.7
+  'joi@>=17.2.0 <17.13.9': 17.13.9
   'js-yaml@>=3.0.0 <3.15.2': 3.15.2
   'js-yaml@>=4.0.0 <4.3.2': 4.3.2
   'postcss@<8.5.26': 8.5.26
@@ -114,6 +114,37 @@ overrides:
   # browserslist-stats.json).
   'browserslist@<4.28.7': 4.28.8
   'image-size@>=0.6.3 <2.0.4': 2.0.4
+  'compression@<1.8.2': 1.8.2
+  'proxy-addr@>=1.1.0 <2.0.8': 2.0.8
+  'source-map-js@>=1.0.0 <1.2.2': 1.2.2
+  'tinypool@<2.1.2': 2.2.0
+  'http-cache-semantics@<4.3.0': 4.3.0
+  'follow-redirects@>=1.16.0 <1.16.2': 1.16.2
+  'launch-editor@<2.14.2': 2.14.2
+  'zod@>=4.0.0 <4.6.6': 4.6.6
+  'http-proxy-middleware@>=0.8.0 <2.0.12': 2.0.12
+  'webpack-dev-middleware@<7.4.6': 7.4.6
+  # The IDC packages pin their peers to exact versions. When those differ from
+  # this workspace, pnpm installs a second copy of OHIF and of react-router from
+  # npm. Accept the workspace versions instead.
+  '@idc/gcp-extension>@ohif/core': ^3.13.12
+  '@idc/gcp-extension>@ohif/extension-default': ^3.13.12
+  '@idc/gcp-extension>@ohif/extension-cornerstone': ^3.13.12
+  '@idc/gcp-extension>@ohif/ui-next': ^3.13.12
+  '@idc/gcp-extension>@ohif/app': ^3.13.12
+  '@idc/gcp-extension>@ohif/i18n': ^3.13.12
+  '@idc/gcp-extension>react-router': 7.18.7
+  '@idc/gcp-extension>react-router-dom': 7.18.7
+  '@idc/gcp-mode>@ohif/core': ^3.13.12
+  '@idc/gcp-mode>@ohif/extension-cornerstone': ^3.13.12
+  '@idc/gcp-mode>@ohif/extension-cornerstone-dicom-pmap': ^3.13.12
+  '@idc/gcp-mode>@ohif/extension-cornerstone-dicom-rt': ^3.13.12
+  '@idc/gcp-mode>@ohif/extension-cornerstone-dicom-seg': ^3.13.12
+  '@idc/gcp-mode>@ohif/extension-cornerstone-dicom-sr': ^3.13.12
+  '@idc/gcp-mode>@ohif/extension-default': ^3.13.12
+  '@idc/gcp-mode>@ohif/extension-dicom-pdf': ^3.13.12
+  '@idc/gcp-mode>@ohif/extension-dicom-video': ^3.13.12
+  '@idc/gcp-mode>@ohif/extension-measurement-tracking': ^3.13.12
 
 # IDC patches for Cornerstone3D packages
 # - @cornerstonejs/core: Fix VOI LUT function validation (PR #2856)
