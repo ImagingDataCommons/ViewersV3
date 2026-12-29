@@ -87,9 +87,13 @@ const Thumbnail = ({
     setImageLoadFailed(false);
   }, [imageSrc]);
 
-  /** Derived display sets that do not reference the active viewport's series are dimmed */
+  /**
+   * Derived display sets that do not reference the active viewport's series are dimmed, unless
+   * they are shown there anyway (e.g. a SEG overlaid on another series of the same frame of
+   * reference).
+   */
   const isNotApplicableToActiveViewport =
-    hasReferencedSeries && !isApplicableToActiveViewport && !isActive;
+    hasReferencedSeries && !isApplicableToActiveViewport && !isShownInActiveViewport && !isActive;
 
   const shouldRenderThumbnailImage = Boolean(imageSrc && !imageLoadFailed);
 
