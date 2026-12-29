@@ -1,10 +1,14 @@
 {
   "name": "@ohif/extension-dicom-video",
-  "version": "3.13.12",
+  "version": "3.13.19",
   "description": "OHIF extension for video display",
   "author": "OHIF",
   "license": "MIT",
-  "repository": "OHIF/Viewers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OHIF/Viewers.git",
+    "directory": "extensions/dicom-video"
+  },
   "main": "dist/ohif-extension-dicom-video.umd.js",
   "module": "src/index.tsx",
   "engines": {

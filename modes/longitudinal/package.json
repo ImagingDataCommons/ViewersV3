@@ -1,10 +1,14 @@
 {
   "name": "@ohif/mode-longitudinal",
-  "version": "3.13.12",
+  "version": "3.13.19",
   "description": "Longitudinal Workflow",
   "author": "OHIF",
   "license": "MIT",
-  "repository": "OHIF/Viewers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OHIF/Viewers.git",
+    "directory": "modes/longitudinal"
+  },
   "main": "dist/ohif-mode-longitudinal.js",
   "module": "src/index.ts",
   "engines": {

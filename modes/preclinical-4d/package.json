@@ -1,10 +1,14 @@
 {
   "name": "@ohif/mode-preclinical-4d",
-  "version": "3.13.12",
+  "version": "3.13.19",
   "description": "4D Workflow",
   "author": "OHIF",
   "license": "MIT",
-  "repository": "OHIF/Viewers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OHIF/Viewers.git",
+    "directory": "modes/preclinical-4d"
+  },
   "main": "dist/index.umd.js",
   "module": "src/index.tsx",
   "engines": {

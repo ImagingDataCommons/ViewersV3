@@ -1,6 +1,7 @@
 {
   "name": "@ohif/extension-idc",
   "version": "0.0.1",
+  "private": true,
   "description": "OHIF Extension for IDC",
   "author": "Imaging Data Commons",
   "license": "MIT",
@@ -28,13 +29,13 @@
     "start": "pnpm run dev"
   },
   "peerDependencies": {
-    "@ohif/core": "3.13.12",
-    "@ohif/extension-default": "3.13.12",
-    "@ohif/extension-cornerstone": "3.13.12",
-    "@ohif/i18n": "3.13.12",
+    "@ohif/core": "3.13.19",
+    "@ohif/extension-default": "3.13.19",
+    "@ohif/extension-cornerstone": "3.13.19",
+    "@ohif/i18n": "3.13.19",
     "prop-types": "^15.6.2",
-    "react-router": "^6.30.3",
-    "react-router-dom": "^6.30.3",
+    "react-router": "7.18.7",
+    "react-router-dom": "7.18.7",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-i18next": "^12.3.1"
