@@ -282,7 +282,7 @@ const DicomTagBrowser = ({
 /**
  * Returns the rows that directly match the search value, in display order.
  */
-function getMatchingRows(rows: Row[], filterValue: string): Row[] {
+export function getMatchingRows(rows: Row[], filterValue: string): Row[] {
   if (!filterValue) {
     return [];
   }
